@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRB Calculation: Complete Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2em;
+            font-weight: 300;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 20px 30px;
+            font-size: 1.4em;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .section-header::after {
+            content: '▼';
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: transform 0.3s ease;
+        }
+
+        .section-header.collapsed::after {
+            transform: translateY(-50%) rotate(-90deg);
+        }
+
+        .section-content {
+            padding: 30px;
+            display: block;
+        }
+
+        .section-content.collapsed {
+            display: none;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        h3 {
+            color: #34495e;
+            margin: 25px 0 15px 0;
+            font-size: 1.3em;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+        }
+
+        h4 {
+            color: #2c3e50;
+            margin: 20px 0 10px 0;
+            font-size: 1.1em;
+        }
+
+        .formula {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .formula::before {
+            content: '📐';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.2em;
+        }
+
+        .calculation {
+            background: linear-gradient(135deg, #e8f5e8, #f0f8f0);
+            border-left: 5px solid #27ae60;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .result {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: 2px solid #f39c12;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .result::before {
+            content: '✨';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.3em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        tr:hover {
+            background: #e3f2fd;
+            transition: background 0.3s ease;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .comparison-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .comparison-card.conjunctive {
+            border-color: #e74c3c;
+        }
+
+        .comparison-card.disjunctive {
+            border-color: #27ae60;
+        }
+
+        .comparison-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .progress-bar {
+            background: #ecf0f1;
+            border-radius: 25px;
+            height: 30px;
+            margin: 10px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2980b9);
+            border-radius: 25px;
+            transition: width 0.8s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+            gap: 15px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #2980b9, #1abc9c);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            gap: 10px;
+        }
+
+        .step-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #bdc3c7;
+            transition: all 0.3s ease;
+        }
+
+        .step-dot.active {
+            background: #3498db;
+            transform: scale(1.3);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-content {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>BRB Calculation Guide</h1>
+            <p class="subtitle">Complete Step-by-Step Tutorial: Conjunctive vs Disjunctive Approach</p>
+        </header>
+
+        <div class="step-indicator">
+            <div class="step-dot active"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                Part 1: Problem Setup & Basic Concepts
+            </div>
+            <div class="section-content">
+                <h3>Problem Setup</h3>
+                <p>We need to calculate the belief distribution for consequent attribute A3 in sub-rule-base 1, given:</p>
+                <ul style="margin: 15px 0; padding-left: 30px;">
+                    <li><strong>Input:</strong> A1 = 0.8 (antecedent attribute)</li>
+                    <li><strong>Goal:</strong> Find how confident we are about A3 being High, Medium, or Low</li>
+                    <li><strong>Compare:</strong> Two different mathematical approaches (Conjunctive vs Disjunctive)</li>
+                </ul>
+
+                <h3>What is a Belief Rule Base?</h3>
+                <p>Think of it like a smart decision-making system:</p>
+                <div class="calculation">
+                    <strong>Input:</strong> Some measurement (like A1 = 0.8)<br>
+                    <strong>Rules:</strong> "If A1 is High, then A3 is likely High with 80% confidence"<br>
+                    <strong>Output:</strong> How confident we are about different outcomes
+                </div>
+
+                <h3>Reference Values</h3>
+                <p>Standard benchmarks to compare against:</p>
+                <table>
+                    <tr>
+                        <th>Level</th>
+                        <th>Value</th>
+                        <th>Meaning</th>
+                    </tr>
+                    <tr>
+                        <td><span class="highlight">High (H)</span></td>
+                        <td>1.0</td>
+                        <td>Maximum value</td>
+                    </tr>
+                    <tr>
+                        <td><span class="highlight">Medium (M)</span></td>
+                        <td>0.5</td>
+                        <td>Middle value</td>
+                    </tr>
+                    <tr>
+                        <td><span class="highlight">Low (L)</span></td>
+                        <td>0.0</td>
+                        <td>Minimum value</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                Part 2: Input Transformation (Fuzzification)
+            </div>
+            <div class="section-content">
+                <h3>Why do we need transformation?</h3>
+                <p>Our input A1 = 0.8 is a crisp number, but we need to express it in terms of how "High", "Medium", and "Low" it is.</p>
+
+                <h3>Step 1: Determine the range</h3>
+                <p>Given: A1 = 0.8, and reference values H=1.0, M=0.5, L=0.0</p>
+                <div class="calculation">
+                    Check: 1.0 ≥ 0.8 ≥ 0.5? <strong>YES ✓</strong><br>
+                    This means 0.8 falls between High and Medium.
+                </div>
+
+                <h3>Step 2: Calculate membership degrees</h3>
+                <p>When a value falls between High (1.0) and Medium (0.5), we use these formulas:</p>
+
+                <h4>Medium membership:</h4>
+                <div class="formula">
+                    α₂(M) = (H - input) / (H - M)<br>
+                    α₂(M) = (1.0 - 0.8) / (1.0 - 0.5)<br>
+                    α₂(M) = 0.2 / 0.5 = <span class="highlight">0.4</span>
+                </div>
+
+                <h4>High membership:</h4>
+                <div class="formula">
+                    α₃(H) = 1 - α₂(M)<br>
+                    α₃(H) = 1 - 0.4 = <span class="highlight">0.6</span>
+                </div>
+
+                <h4>Low membership:</h4>
+                <div class="formula">
+                    α₁(L) = <span class="highlight">0</span> (because 0.8 is not close to Low at all)
+                </div>
+
+                <h3>Step 3: Verify calculation</h3>
+                <div class="calculation">
+                    Check: 0.6 + 0.4 + 0.0 = 1.0 ✓ (Should always sum to 1)
+                </div>
+
+                <div class="result">
+                    <strong>Result:</strong> A1 = 0.8 transforms to {(High, 0.6); (Medium, 0.4); (Low, 0.0)}<br>
+                    <strong>Interpretation:</strong> The value 0.8 is 60% "High" and 40% "Medium"
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                Part 3: Rule Structure & Belief Degrees
+            </div>
+            <div class="section-content">
+                <h3>What is Sub-Rule-Base 1?</h3>
+                <p>It's a mini decision system with 3 rules connecting A1 (input) to A3 (output):</p>
+
+                <table>
+                    <tr>
+                        <th>Rule</th>
+                        <th>If A1 is...</th>
+                        <th>Then A3 has these belief degrees</th>
+                    </tr>
+                    <tr>
+                        <td>R₁</td>
+                        <td>High</td>
+                        <td>β₁₁(H), β₁₂(M), β₁₃(L)</td>
+                    </tr>
+                    <tr>
+                        <td>R₂</td>
+                        <td>Medium</td>
+                        <td>β₂₁(H), β₂₂(M), β₂₃(L)</td>
+                    </tr>
+                    <tr>
+                        <td>R₃</td>
+                        <td>Low</td>
+                        <td>β₃₁(H), β₃₂(M), β₃₃(L)</td>
+                    </tr>
+                </table>
+
+                <h3>Example Belief Degrees (typical values):</h3>
+                <p>Let's assume these rules were learned from data:</p>
+                
+                <table>
+                    <tr>
+                        <th>Rule</th>
+                        <th>Condition</th>
+                        <th>High</th>
+                        <th>Medium</th>
+                        <th>Low</th>
+                    </tr>
+                    <tr>
+                        <td>Rule 1</td>
+                        <td>If A1 is High</td>
+                        <td>0.8</td>
+                        <td>0.2</td>
+                        <td>0.0</td>
+                    </tr>
+                    <tr>
+                        <td>Rule 2</td>
+                        <td>If A1 is Medium</td>
+                        <td>0.4</td>
+                        <td>0.6</td>
+                        <td>0.0</td>
+                    </tr>
+                    <tr>
+                        <td>Rule 3</td>
+                        <td>If A1 is Low</td>
+                        <td>0.1</td>
+                        <td>0.3</td>
+                        <td>0.6</td>
+                    </tr>
+                </table>
+
+                <div class="calculation">
+                    <strong>Interpretation:</strong> When A1 is High, we're 80% confident A3 will be High
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                Part 4: Matching Degrees Calculation
+            </div>
+            <div class="section-content">
+                <h3>What are matching degrees?</h3>
+                <p>They tell us how well our input matches each rule's condition.</p>
+
+                <h3>Calculate for each rule</h3>
+                <p>Since our transformed input is A1 = {(H, 0.6); (M, 0.4); (L, 0.0)}:</p>
+
+                <h4>Rule 1 matching degree (checks "If A1 is High"):</h4>
+                <div class="formula">
+                    α₁ = (membership of High)¹ = (0.6)¹ = <span class="highlight">0.6</span>
+                </div>
+
+                <h4>Rule 2 matching degree (checks "If A1 is Medium"):</h4>
+                <div class="formula">
+                    α₂ = (membership of Medium)¹ = (0.4)¹ = <span class="highlight">0.4</span>
+                </div>
+
+                <h4>Rule 3 matching degree (checks "If A1 is Low"):</h4>
+                <div class="formula">
+                    α₃ = (membership of Low)¹ = (0.0)¹ = <span class="highlight">0.0</span>
+                </div>
+
+                <div class="result">
+                    <strong>Interpretation:</strong> Our input matches Rule 1 with strength 0.6, Rule 2 with strength 0.4, and Rule 3 not at all.
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                Part 5: Activation Weights Calculation
+            </div>
+            <div class="section-content">
+                <h3>What are activation weights?</h3>
+                <p>They show how much each rule contributes to the final decision (normalized matching degrees).</p>
+
+                <h3>Step 1: Calculate total matching</h3>
+                <div class="formula">
+                    Total = α₁ + α₂ + α₃ = 0.6 + 0.4 + 0.0 = <span class="highlight">1.0</span>
+                </div>
+
+                <h3>Step 2: Calculate weights for each rule</h3>
+
+                <h4>Rule 1 weight:</h4>
+                <div class="formula">
+                    w₁ = α₁ / Total = 0.6 / 1.0 = <span class="highlight">0.6 (60% contribution)</span>
+                </div>
+
+                <h4>Rule 2 weight:</h4>
+                <div class="formula">
+                    w₂ = α₂ / Total = 0.4 / 1.0 = <span class="highlight">0.4 (40% contribution)</span>
+                </div>
+
+                <h4>Rule 3 weight:</h4>
+                <div class="formula">
+                    w₃ = α₃ / Total = 0.0 / 1.0 = <span class="highlight">0.0 (0% contribution)</span>
+                </div>
+
+                <div class="calculation">
+                    <strong>Verification:</strong> 0.6 + 0.4 + 0.0 = 1.0 ✓
+                </div>
+
+                <div class="result">
+                    <strong>Interpretation:</strong> Rule 1 has 60% influence, Rule 2 has 40% influence, Rule 3 has no influence.
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                Part 6: Mass Assignments Calculation
+            </div>
+            <div class="section-content">
+                <h3>What are mass assignments?</h3>
+                <p>They represent how much "evidence" each rule provides for each outcome.</p>
+
+                <h3>Calculate mass for each rule and outcome</h3>
+
+                <h4>From Rule 1 (weight = 0.6, beliefs = {H:0.8, M:0.2, L:0.0}):</h4>
+                <div class="formula">
+                    m₁ᴴ = w₁ × β₁₁ = 0.6 × 0.8 = <span class="highlight">0.48</span> (evidence for High)<br>
+                    m₁ᴹ = w₁ × β₁₂ = 0.6 × 0.2 = <span class="highlight">0.12</span> (evidence for Medium)<br>
+                    m₁ᴸ = w₁ × β₁₃ = 0.6 × 0.0 = <span class="highlight">0.00</span> (evidence for Low)
+                </div>
+
+                <h4>From Rule 2 (weight = 0.4, beliefs = {H:0.4, M:0.6, L:0.0}):</h4>
+                <div class="formula">
+                    m₂ᴴ = w₂ × β₂₁ = 0.4 × 0.4 = <span class="highlight">0.16</span> (evidence for High)<br>
+                    m₂ᴹ = w₂ × β₂₂ = 0.4 × 0.6 = <span class="highlight">0.24</span> (evidence for Medium)<br>
+                    m₂ᴸ = w₂ × β₂₃ = 0.4 × 0.0 = <span class="highlight">0.00</span> (evidence for Low)
+                </div>
+
+                <h4>From Rule 3 (weight = 0.0, beliefs = {H:0.1, M:0.3, L:0.6}):</h4>
+                <div class="formula">
+                    m₃ᴴ = w₃ × β₃₁ = 0.0 × 0.1 = <span class="highlight">0.00</span> (evidence for High)<br>
+                    m₃ᴹ = w₃ × β₃₂ = 0.0 × 0.3 = <span class="highlight">0.00</span> (evidence for Medium)<br>
+                    m₃ᴸ = w₃ × β₃₃ = 0.0 × 0.6 = <span class="highlight">0.00</span> (evidence for Low)
+                </div>
+
+                <h3>Summary of evidence</h3>
+                <table>
+                    <tr>
+                        <th>Outcome</th>
+                        <th>Rule 1</th>
+                        <th>Rule 2</th>
+                        <th>Rule 3</th>
+                        <th>Total Evidence</th>
+                    </tr>
+                    <tr>
+                        <td>High</td>
+                        <td>0.48</td>
+                        <td>0.16</td>
+                        <td>0.00</td>
+                        <td><span class="highlight">0.64</span></td>
+                    </tr>
+                    <tr>
+                        <td>Medium</td>
+                        <td>0.12</td>
+                        <td>0.24</td>
+                        <td>0.00</td>
+                        <td><span class="highlight">0.36</span></td>
+                    </tr>
+                    <tr>
+                        <td>Low</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td>0.00</td>
+                        <td><span class="highlight">0.00</span></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                Part 7: Conjunctive BRB Combination
+            </div>
+            <div class="section-content">
+                <h3>What is conjunctive combination?</h3>
+                <p>It's like saying "BOTH rules must agree" - a stricter approach that requires consensus.</p>
+
+                <h3>Step 1: Apply conjunctive formulas</h3>
+
+                <h4>For High outcome:</h4>
+                <div class="formula">
+                    βᴴ_conj = (m₁ᴴ × m₂ᴴ) = 0.48 × 0.16 = <span class="highlight">0.0768</span>
+                </div>
+
+                <h4>For Medium outcome:</h4>
+                <div class="formula">
+                    βᴹ_conj = (m₁ᴹ × m₂ᴹ) = 0.12 × 0.24 = <span class="highlight">0.0288</span>
+                </div>
+
+                <h4>For Low outcome:</h4>
+                <div class="formula">
+                    βᴸ_conj = (m₁ᴸ × m₂ᴸ) = 0.00 × 0.00 = <span class="highlight">0.0000</span>
+                </div>
+
+                <h3>Step 2: Normalize results</h3>
+
+                <h4>Calculate normalization factor:</h4>
+                <div class="formula">
+                    K = βᴴ_conj + βᴹ_conj + βᴸ_conj = 0.0768 + 0.0288 + 0.0000 = <span class="highlight">0.1056</span>
+                </div>
+
+                <h4>Normalize each outcome:</h4>
+                <div class="formula">
+                    Final_Hᶜᵒⁿʲ = 0.0768 / 0.1056 = <span class="highlight">0.727 (72.7%)</span><br>
+                    Final_Mᶜᵒⁿʲ = 0.0288 / 0.1056 = <span class="highlight">0.273 (27.3%)</span><br>
+                    Final_Lᶜᵒⁿʲ = 0.0000 / 0.1056 = <span class="highlight">0.000 (0.0%)</span>
+                </div>
+
+                <div class="calculation">
+                    <strong>Verification:</strong> 0.727 + 0.273 + 0.000 = 1.000 ✓
+                </div>
+
+                <div class="result">
+                    <strong>Conjunctive BRB Result:</strong><br>
+                    A3 = {High: 72.7%, Medium: 27.3%, Low: 0.0%}
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                Part 8: Disjunctive BRB Combination
+            </div>
+            <div class="section-content">
+                <h3>What is disjunctive combination?</h3>
+                <p>It's like saying "EITHER rule can contribute" - a more flexible approach that allows partial agreement.</p>
+
+                <h3>Step 1: Apply disjunctive formulas</h3>
+
+                <h4>For High outcome:</h4>
+                <div class="formula">
+                    βᴴ_disj = m₁ᴴ + m₂ᴴ - (m₁ᴴ × m₂ᴴ)<br>
+                    βᴴ_disj = 0.48 + 0.16 - (0.48 × 0.16)<br>
+                    βᴴ_disj = 0.64 - 0.0768 = <span class="highlight">0.5632</span>
+                </div>
+
+                <h4>For Medium outcome:</h4>
+                <div class="formula">
+                    βᴹ_disj = m₁ᴹ + m₂ᴹ - (m₁ᴹ × m₂ᴹ)<br>
+                    βᴹ_disj = 0.12 + 0.24 - (0.12 × 0.24)<br>
+                    βᴹ_disj = 0.36 - 0.0288 = <span class="highlight">0.3312</span>
+                </div>
+
+                <h4>For Low outcome:</h4>
+                <div class="formula">
+                    βᴸ_disj = m₁ᴸ + m₂ᴸ - (m₁ᴸ × m₂ᴸ)<br>
+                    βᴸ_disj = 0.00 + 0.00 - (0.00 × 0.00)<br>
+                    βᴸ_disj = 0.00 - 0.0000 = <span class="highlight">0.0000</span>
+                </div>
+
+                <h3>Step 2: Normalize results</h3>
+
+                <h4>Calculate normalization factor:</h4>
+                <div class="formula">
+                    K_disj = 0.5632 + 0.3312 + 0.0000 = <span class="highlight">0.8944</span>
+                </div>
+
+                <h4>Normalize each outcome:</h4>
+                <div class="formula">
+                    Final_Hᵈⁱˢʲ = 0.5632 / 0.8944 = <span class="highlight">0.630 (63.0%)</span><br>
+                    Final_Mᵈⁱˢʲ = 0.3312 / 0.8944 = <span class="highlight">0.370 (37.0%)</span><br>
+                    Final_Lᵈⁱˢʲ = 0.0000 / 0.8944 = <span class="highlight">0.000 (0.0%)</span>
+                </div>
+
+                <div class="calculation">
+                    <strong>Verification:</strong> 0.630 + 0.370 + 0.000 = 1.000 ✓
+                </div>
+
+                <div class="result">
+                    <strong>Disjunctive BRB Result:</strong><br>
+                    A3 = {High: 63.0%, Medium: 37.0%, Low: 0.0%}
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                Part 9: Detailed Comparison & Analysis
+            </div>
+            <div class="section-content">
+                <h3>Final Results Summary</h3>
+                
+                <div class="comparison-grid">
+                    <div class="comparison-card conjunctive">
+                        <h4>🔴 Conjunctive BRB</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 72.7%;">72.7% High</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 27.3%; background: linear-gradient(90deg, #f39c12, #e67e22);">27.3% Medium</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%; background: linear-gradient(90deg, #e74c3c, #c0392b);">0.0% Low</div>
+                        </div>
+                        <p><strong>Interpretation:</strong> Very confident about High</p>
+                    </div>
+                    
+                    <div class="comparison-card disjunctive">
+                        <h4>🟢 Disjunctive BRB</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 63.0%; background: linear-gradient(90deg, #27ae60, #2ecc71);">63.0% High</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 37.0%; background: linear-gradient(90deg, #f39c12, #e67e22);">37.0% Medium</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%; background: linear-gradient(90deg, #e74c3c, #c0392b);">0.0% Low</div>
+                        </div>
+                        <p><strong>Interpretation:</strong> Moderately confident about High</p>
+                    </div>
+                </div>
+
+                <h3>Step-by-Step Analysis of Differences</h3>
+
+                <h4>1. Mathematical Behavior:</h4>
+                <div class="calculation">
+                    <strong>Conjunctive:</strong> Multiplies evidence → makes results more extreme<br>
+                    <strong>Disjunctive:</strong> Adds evidence with overlap correction → keeps results moderate
+                </div>
+
+                <h4>2. Confidence Levels:</h4>
+                <div class="calculation">
+                    <strong>Conjunctive:</strong> 72.7% vs 27.3% (big difference, very decisive)<br>
+                    <strong>Disjunctive:</strong> 63.0% vs 37.0% (smaller difference, more uncertain)
+                </div>
+
+                <h4>3. Why Disjunctive is Better:</h4>
+
+                <h5>a) Uncertainty Preservation:</h5>
+                <div class="formula">
+                    Conjunctive uncertainty = |72.7% - 27.3%| = <span class="highlight">45.4% gap</span><br>
+                    Disjunctive uncertainty = |63.0% - 37.0%| = <span class="highlight">26.0% gap</span>
+                </div>
+                <p>Smaller gap means we acknowledge more uncertainty, which is honest when input is fuzzy.</p>
+
+                <h5>b) Robustness to Rule Conflicts:</h5>
+                <p>If rules disagree, conjunctive gives very low confidence, disjunctive handles it gracefully.</p>
+
+                <h5>c) Better for Fuzzy Inputs:</h5>
+                <p>When our input A1=0.8 is between categories, disjunctive better reflects this ambiguity.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(this)">
+                Part 10: Final Answer & Key Takeaways
+            </div>
+            <div class="section-content">
+                <h3>For input A1 = 0.8, the belief distribution for A3 is:</h3>
+
+                <div class="comparison-grid">
+                    <div class="comparison-card conjunctive">
+                        <h4>Conjunctive BRB Result:</h4>
+                        <div class="result">
+                            A3 = {High: 0.727, Medium: 0.273, Low: 0.000}
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-card disjunctive">
+                        <h4>Disjunctive BRB Result:</h4>
+                        <div class="result">
+                            A3 = {High: 0.630, Medium: 0.370, Low: 0.000}
+                        </div>
+                    </div>
+                </div>
+
+                <h3>🎯 Key Improvement Demonstrated:</h3>
+                <div class="result">
+                    The <strong>disjunctive BRB shows improvement</strong> by providing more balanced and realistic confidence levels that better reflect the uncertainty inherent in fuzzy decision-making, making it more suitable for real-world applications where perfect certainty is rare.
+                </div>
+
+                <h3>📋 Summary of Advantages:</h3>
+                <table>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Conjunctive BRB</th>
+                        <th>Disjunctive BRB</th>
+                        <th>Winner</th>
+                    </tr>
+                    <tr>
+                        <td>Uncertainty Handling</td>
+                        <td>Over-confident</td>
+                        <td>Balanced uncertainty</td>
+                        <td>🟢 Disjunctive</td>
+                    </tr>
+                    <tr>
+                        <td>Rule Conflict Resolution</td>
+                        <td>Harsh penalty</td>
+                        <td>Graceful handling</td>
+                        <td>🟢 Disjunctive</td>
+                    </tr>
+                    <tr>
+                        <td>Fuzzy Input Handling</td>
+                        <td>Too decisive</td>
+                        <td>Appropriately uncertain</td>
+                        <td>🟢 Disjunctive</td>
+                    </tr>
+                    <tr>
+                        <td>Real-world Applicability</td>
+                        <td>Limited</td>
+                        <td>High</td>
+                        <td>🟢 Disjunctive</td>
+                    </tr>
+                </table>
+
+                <h3>🚀 Next Steps:</h3>
+                <ul style="margin: 15px 0; padding-left: 30px;">
+                    <li>Try different input values to see how the approaches compare</li>
+                    <li>Experiment with different belief degree assignments</li>
+                    <li>Explore more complex rule bases with additional attributes</li>
+                    <li>Consider hybrid approaches that combine both methods</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn" onclick="collapseAll()">Collapse All Sections</button>
+            <button class="btn" onclick="expandAll()">Expand All Sections</button>
+            <button class="btn" onclick="scrollToTop()">Back to Top</button>
+        </div>
+    </div>
+
+    <script>
+        function toggleSection(header) {
+            const content = header.nextElementSibling;
+            const isCollapsed = content.classList.contains('collapsed');
+            
+            if (isCollapsed) {
+                content.classList.remove('collapsed');
+                header.classList.remove('collapsed');
+            } else {
+                content.classList.add('collapsed');
+                header.classList.add('collapsed');
+            }
+            
+            updateStepIndicator();
+        }
+
+        function collapseAll() {
+            const headers = document.querySelectorAll('.section-header');
+            const contents = document.querySelectorAll('.section-content');
+            
+            headers.forEach(header => header.classList.add('collapsed'));
+            contents.forEach(content => content.classList.add('collapsed'));
+            
+            updateStepIndicator();
+        }
+
+        function expandAll() {
+            const headers = document.querySelectorAll('.section-header');
+            const contents = document.querySelectorAll('.section-content');
+            
+            headers.forEach(header => header.classList.remove('collapsed'));
+            contents.forEach(content => content.classList.remove('collapsed'));
+            
+            updateStepIndicator();
+        }
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        function updateStepIndicator() {
+            const dots = document.querySelectorAll('.step-dot');
+            const expandedSections = document.querySelectorAll('.section-content:not(.collapsed)');
+            
+            dots.forEach((dot, index) => {
+                if (index < expandedSections.length) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // Initialize with all sections expanded
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStepIndicator();
+            
+            // Add smooth scroll behavior for navigation
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+
+            // Add hover effects for sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                });
+                
+                section.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                });
+            });
+
+            // Animate progress bars on load
+            setTimeout(() => {
+                document.querySelectorAll('.progress-fill').forEach(bar => {
+                    const width = bar.style.width;
+                    bar.style.width = '0%';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 100);
+                });
+            }, 500);
+        });
+
+        // Add intersection observer for step indicator
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '-50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const sectionIndex = Array.from(document.querySelectorAll('.section')).indexOf(entry.target);
+                    const dots = document.querySelectorAll('.step-dot');
+                    
+                    dots.forEach((dot, index) => {
+                        if (index <= sectionIndex) {
+                            dot.classList.add('active');
+                        } else {
+                            dot.classList.remove('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
